@@ -1,0 +1,58 @@
+---
+title: "Pokemon final Project"
+author: "Carlos Haring"
+date: "2026-12-06"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Background and data
+
+Pokemon is a japanese franchise that centers around the collection and battling of pocket monsters known as Pokémon. Originally starting as a video game (Pokemon red and blue) in the 1996, it's massive success resulted in the Pokemon video game series. Installments in the series can be grouped by generation of Pokémon, in each generation, new Pokemon get introduced for the player to catch and train. This report focus on Pokémon that have been introduced across 8 generations of Pokémon video games. The dataset contains information each Pokémon's primary and secondary classification types, the move sets of each Pokémon, and the types of Pokémon they are effective against. Using this data investigate 4 topics: 1) how have the types of Pokémon in each generation changed over time, 2) what are the average stats of each Pokémon introduced in each generation 3) what are the average stats of each type of Pokémon 4) which types Pokémon are other Pokémon the most effective against in battles.
+
+# What Pokémon types are the most prevalent across each new generation?
+
+```{r figure-1, echo=FALSE, out.width="80%"}
+knitr::include_graphics(
+  "output/figure1.png"
+)
+```
+
+
+
+This is a figure depicting the relative prominence of each pokémon type across every generation. pokémon types that are more common are ranked higher with 1 being the most common pokémon type introduced in that generation and the lowest number being assigned to the least common pokémon type. Many pokémon have both primary and secondary types like fire dragon known as charazard (fire primary and flying secondary). Therefore, two graphs were created using this ranking structure to look at difference among primary and secondary types. Looking at the primary pokémon types, water type was the most common for the first three generations but gradually decreased overtime. Normal types are also one of the constantly more common pokémon types across all the games. Fighting, steel, ghost, ice, and fairy are among the least common in most generations. However, for each of these less common pokémon types, there are are a couple generations where they spike in prominence (fighting type in generation 8 or dragon type in generation 6. From a game design perspective this makes sense to do as many pokémon from previous generations roll into the following generations. Therefore to make sure that there is diversity among available pokémon, some generations will need to increase the proportion of less common pokémon types.
+
+In the ranking of secondary pokémon types, flying seems to be the most common across almost all generations. Many well known pokémon are secondary flying types like charazard, lugia, and rayquaza. Ghost and dragon type pokémon seem to rise in prominence throughout the generations. Overall it appears that pokémon are less common as primary types show up more frequently as secondary types and visa versa. Flying type isn't even a primary type in all but 3 generations. From a game perspective, this makes sense since this would lead to more diversity in primary and secondary combinations of pokémon.
+
+# What Pokémon generations have the most powerful Pokémon?
+
+```{r figure-2, echo=FALSE, out.width="80%"}
+knitr::include_graphics(
+  "output/figure2.png"
+)
+```
+Each pokémon base stats that are spread across 6 different categories. These categories influence how effective pokémon are in certain decks and play styles. Base stats range from 0 to 255 with the higher number indicating a better stat for the category. Here are the mean stats of pokémon from each of the 8 generations. Overall, generation 6 has the highest average stat count for every category relative to all other pokémon generations. This makes sense as generation 6 introduced 48 mega evolutions of previously introduced pokémon. The mega evolutions get over 100+ base stat increase which explains the higher mean base stats for gen 6 pokémon compared to the other generations.
+
+# What Pokémon types are the most powerful?
+```{r figure-3, echo=FALSE, out.width="80%"}
+knitr::include_graphics(
+  "output/figure3.png"
+)
+```
+
+This stat chart compares the mean stats of different primary pokémon types across the 8 generations. Across every stat type, dragon type pokémon have the highest base stats. There are alot of powerful legendary type pokémon that are dragon type pokémon including rayquaza and mega requaza which are famous for having some of the highest base stats over all the games. There are also very power pseudo-legendaries such as dragonite and salamance that are dragon-type pokémon. Bug type seem to have some of the lowest stats across the board. There are not many notable bug type pokémon in terms of power compared to other types. Some pokémon types seem to have exeptional stat numbers for stats that are heuristically similar to the type of pokémon (fighting type and attack; electric type and speed; steel and defense)
+
+# What Pokémon types are other pokemon strong against?
+
+```{r figure-4, echo=FALSE, out.width="80%"}
+knitr::include_graphics(
+  "output/figure4.png"
+)
+```
+
+Certain pokémon are more effective against some types of pokémon while being less effective against other types of pokémon. Effectiveness ranges from a scale from 0-4. Values above 1 indicate that the pokémon is that many times more effective against that pokémon. While values below 1 indicate that the pokémon are that many less times effective against those pokémon. 0 indicates no effect at all in attacks. The two figures denote that average effectiveness that pokémon have against all primary types of pokémon while the error bars denote the standard deviation. The unweighted pokémon effectiveness is just an average and standard deviation of of pokémon effectiveness while the weighted average factors in catch rate. Catching rate is a metric to indicate how likely you are to catch pokémon with higher numbers indicating . The weighted effectiveness is an attempt to see the likelihood of another player having a pokémon that is effective against that type of pokémon. Normal type pokemon on average will have an advantage of a 10% reduction of damage against them while rock types on average will face pokemon that will deal a 20% increase in damage against them in both the adjusted and unadjusted analysis. Normal types are known for having little buffs against fighting them for most pokemon types. Comparing trends in unadjusted verse adjusted means, ghost, dragon, and fairy were the only pokemon that went down in mean effectiveness against relative to other pokemon types.
